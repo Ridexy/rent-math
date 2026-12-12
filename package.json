@@ -1,0 +1,25 @@
+{
+  "name": "rent-math",
+  "version": "1.0.0",
+  "description": "Rent calculator library and CLI: rent affordability (30% rule, 40x income), prorated rent for move-in and move-out, and splitting rent between roommates by income or room size. Zero dependencies. Powered by rentcents.xyz",
+  "keywords": ["rent", "rent-calculator", "rent-affordability", "prorated-rent", "prorate", "rent-split", "roommates", "landlord", "tenant", "40x-rent", "30-percent-rule", "rent-receipt", "cli"],
+  "homepage": "https://rentcents.xyz",
+  "repository": { "type": "git", "url": "git+https://github.com/Ridexy/rent-math.git" },
+  "bugs": { "url": "https://github.com/Ridexy/rent-math/issues" },
+  "license": "MIT",
+  "author": "RentCents (https://rentcents.xyz)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "bin": { "rent-math": "bin/cli.js" },
+  "files": ["dist", "bin", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": { "typescript": "^5.6.3", "vitest": "^2.1.8" }
+}
